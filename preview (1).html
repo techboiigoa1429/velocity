@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Velocity Garage | Digital HotWheels Gifts
+</title>
+
+<meta name="description"
+content="Velocity Garage lets you gift digital HotWheels collections with custom cars and wrapped gift reveals.">
+
+<meta name="keywords"
+content="HotWheels, digital gift, Velocity Garage, car collection">
+
+<meta name="author"
+content="Sapre Industries">
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:'Poppins',sans-serif;
+
+background:
+linear-gradient(
+180deg,
+#0047c7,
+#00153d
+);
+
+overflow-x:hidden;
+
+color:white;
+}
+
+/* START SCREEN */
+
+.start-screen{
+
+width:100%;
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+background:
+linear-gradient(
+rgba(0,0,0,0.55),
+rgba(0,0,0,0.8)
+),
+
+url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1400&auto=format&fit=crop');
+
+background-size:cover;
+
+background-position:center;
+}
+
+.start-content h1{
+
+font-size:120px;
+
+line-height:0.9;
+
+color:#ffd500;
+
+font-family:'Bebas Neue',sans-serif;
+}
+
+.start-content p{
+
+margin-top:20px;
+
+font-size:24px;
+
+color:#e8eeff;
+}
+
+.start-btn{
+
+margin-top:40px;
+
+padding:18px 50px;
+
+border:none;
+
+border-radius:50px;
+
+background:
+linear-gradient(
+135deg,
+#ff5e00,
+#ffb300
+);
+
+color:white;
+
+font-size:18px;
+
+cursor:pointer;
+
+transition:0.4s;
+}
+
+.start-btn:hover{
+
+transform:scale(1.08);
+}
+
+/* BUILDER */
+
+.builder{
+
+min-height:100vh;
+
+display:none;
+}
+
+.left-panel{
+
+width:400px;
+
+background:
+rgba(0,0,0,0.25);
+
+padding:40px;
+}
+
+.left-panel h1{
+
+font-size:75px;
+
+line-height:0.9;
+
+font-family:'Bebas Neue',sans-serif;
+
+color:#ffd500;
+
+margin-bottom:25px;
+}
+
+.left-panel label{
+
+display:block;
+
+margin-top:20px;
+
+margin-bottom:10px;
+
+color:#ffd500;
+}
+
+.left-panel input,
+.left-panel textarea{
+
+width:100%;
+
+padding:16px;
+
+border:none;
+
+border-radius:18px;
+
+outline:none;
+
+font-size:15px;
+}
+
+.left-panel textarea{
+
+height:120px;
+
+resize:none;
+}
+
+/* CAR GRID */
+
+.car-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(2,1fr);
+
+gap:15px;
+
+margin-top:20px;
+}
+
+.car-card{
+
+background:
+rgba(255,255,255,0.08);
+
+border:
+2px solid transparent;
+
+border-radius:20px;
+
+padding:10px;
+
+text-align:center;
+
+cursor:pointer;
+
+transition:0.4s;
+}
+
+.car-card:hover{
+
+transform:translateY(-5px);
+}
+
+.car-card img{
+
+width:100%;
+
+height:90px;
+
+object-fit:contain;
+}
+
+.car-card h3{
+
+margin-top:10px;
+
+font-size:16px;
+}
+
+.car-card.active{
+
+border:
+2px solid #ffd500;
+
+background:
+rgba(255,213,0,0.15);
+
+transform:scale(1.05);
+}
+
+/* BUTTON */
+
+.generate-btn{
+
+width:100%;
+
+margin-top:35px;
+
+padding:18px;
+
+border:none;
+
+border-radius:20px;
+
+background:
+linear-gradient(
+135deg,
+#ff5e00,
+#ffb300
+);
+
+color:white;
+
+font-size:18px;
+
+cursor:pointer;
+}
+
+.copy-btn{
+
+margin-top:15px;
+
+padding:12px 24px;
+
+border:none;
+
+border-radius:30px;
+
+background:#ffd500;
+
+color:black;
+
+cursor:pointer;
+
+font-weight:600;
+}
+
+/* LINK */
+
+#giftLink{
+
+margin-top:25px;
+
+background:
+rgba(255,255,255,0.1);
+
+padding:18px;
+
+border-radius:18px;
+
+word-break:break-all;
+}
+
+/* PREVIEW */
+
+.preview{
+
+flex:1;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:40px;
+}
+
+.preview-card{
+
+width:100%;
+max-width:550px;
+
+background:white;
+
+border-radius:35px;
+
+overflow:hidden;
+
+box-shadow:
+0 20px 60px rgba(0,0,0,0.4);
+}
+
+/* TOP */
+
+.card-top{
+
+background:
+linear-gradient(
+180deg,
+#0066ff,
+#003399
+);
+
+padding:30px;
+
+text-align:center;
+}
+
+.logo{
+
+display:inline-block;
+
+background:red;
+
+color:#ffe600;
+
+padding:10px 24px;
+
+border-radius:50px;
+
+font-size:42px;
+
+font-family:'Bebas Neue',sans-serif;
+
+transform:rotate(-5deg);
+}
+
+/* CARS */
+
+.preview-cars{
+
+display:flex;
+
+justify-content:center;
+
+flex-wrap:wrap;
+
+gap:20px;
+
+margin-top:30px;
+}
+
+.preview-cars img{
+
+width:150px;
+
+height:90px;
+
+object-fit:contain;
+
+filter:
+drop-shadow(
+0 10px 20px rgba(0,0,0,0.4)
+);
+
+animation:floatCar 3s ease-in-out infinite;
+}
+
+@keyframes floatCar{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-10px);
+}
+
+100%{
+transform:translateY(0);
+}
+}
+
+/* BOTTOM */
+
+.card-bottom{
+
+padding:35px;
+
+text-align:center;
+
+color:black;
+}
+
+.card-bottom h2{
+
+font-size:52px;
+
+font-family:'Bebas Neue',sans-serif;
+}
+
+.card-bottom p{
+
+margin:20px 0;
+
+color:#555;
+
+line-height:1.8;
+}
+
+.card-bottom h3{
+
+color:#ff5e00;
+}
+
+/* WRAP SCREEN */
+
+.wrap-screen{
+
+width:100%;
+height:100vh;
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+text-align:center;
+
+padding:20px;
+}
+
+/* GIFT BOX */
+
+.gift-box{
+
+width:260px;
+height:260px;
+
+background:
+linear-gradient(
+135deg,
+#ff5e00,
+#ffb300
+);
+
+border-radius:30px;
+
+position:relative;
+
+box-shadow:
+0 20px 60px rgba(0,0,0,0.4);
+
+animation:floatBox 3s ease-in-out infinite;
+}
+
+@keyframes floatBox{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-15px);
+}
+
+100%{
+transform:translateY(0);
+}
+}
+
+/* RIBBONS */
+
+.ribbon-v{
+
+position:absolute;
+
+width:50px;
+height:100%;
+
+background:white;
+
+left:50%;
+
+transform:translateX(-50%);
+}
+
+.ribbon-h{
+
+position:absolute;
+
+width:100%;
+height:50px;
+
+background:white;
+
+top:50%;
+
+transform:translateY(-50%);
+}
+
+/* BOW */
+
+.bow{
+
+position:absolute;
+
+width:100px;
+height:100px;
+
+background:white;
+
+border-radius:50%;
+
+top:-40px;
+left:50%;
+
+transform:translateX(-50%);
+}
+
+/* WRAP TEXT */
+
+.wrap-screen h1{
+
+margin-top:50px;
+
+font-size:90px;
+
+font-family:'Bebas Neue',sans-serif;
+
+color:#ffd500;
+}
+
+.wrap-screen p{
+
+margin-top:15px;
+
+font-size:22px;
+
+color:#dce6ff;
+}
+
+/* OPEN BUTTON */
+
+.open-btn{
+
+margin-top:35px;
+
+padding:18px 45px;
+
+border:none;
+
+border-radius:50px;
+
+background:
+linear-gradient(
+135deg,
+#ff5e00,
+#ffb300
+);
+
+color:white;
+
+font-size:18px;
+
+cursor:pointer;
+}
+
+/* GIFT DISPLAY */
+
+.gift-display{
+
+width:100%;
+min-height:100vh;
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+padding:40px;
+}
+
+/* FOOTER */
+
+.footer-brand{
+
+position:fixed;
+
+bottom:15px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+display:flex;
+
+gap:14px;
+
+align-items:center;
+
+background:
+rgba(0,0,0,0.35);
+
+padding:10px 18px;
+
+border-radius:50px;
+
+backdrop-filter:blur(10px);
+
+z-index:9999;
+}
+
+.sapre-logo{
+
+color:#ffd500;
+
+font-weight:600;
+
+font-size:13px;
+}
+
+.netlify-powered{
+
+color:#dce6ff;
+
+font-size:12px;
+}
+
+/* MOBILE */
+
+@media(max-width:1000px){
+
+.builder{
+
+flex-direction:column;
+}
+
+.left-panel{
+
+width:100%;
+}
+
+.start-content h1{
+
+font-size:75px;
+}
+
+.wrap-screen h1{
+
+font-size:60px;
+}
+
+.preview-cars img{
+
+width:120px;
+}
+
+.footer-brand{
+
+flex-direction:column;
+
+gap:5px;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+
+<section class="start-screen"
+id="startScreen">
+
+<div class="start-content">
+
+<h1>
+VELOCITY GARAGE
+</h1>
+
+<p>
+Gift Digital HotWheels Collections 🏎️
+</p>
+
+<button class="start-btn"
+onclick="openBuilder()">
+
+START BUILDING
+
+</button>
+
+</div>
+
+</section>
+
+<!-- BUILDER -->
+
+<section class="builder"
+id="builder">
+
+<div class="left-panel">
+
+<h1>
+BUILD
+YOUR
+GARAGE
+</h1>
+
+<label>
+Friend Name
+</label>
+
+<input
+type="text"
+id="friendName"
+placeholder="Aryan"
+oninput="updatePreview()">
+
+<label>
+Your Name
+</label>
+
+<input
+type="text"
+id="senderName"
+placeholder="Manas"
+oninput="updatePreview()">
+
+<label>
+Gift Message
+</label>
+
+<textarea
+id="giftMessage"
+placeholder="Every legend deserves a legendary ride."
+oninput="updatePreview()"></textarea>
+
+<label>
+Choose Cars
+</label>
+
+<div class="car-grid">
+
+<div class="car-card"
+onclick="toggleCar(this,'corvette')">
+
+<img src="https://i.ibb.co/xq9MxwVN/Chat-GPT-Image-May-23-2026-08-56-59-PM.png">
+
+<h3>
+Corvette
+</h3>
+
+</div>
+
+<div class="car-card"
+onclick="toggleCar(this,'lambo')">
+
+<img src="https://i.ibb.co/zWc0j3Ws/Chat-GPT-Image-May-23-2026-10-49-02-PM.png">
+
+<h3>
+Lambo
+</h3>
+
+</div>
+
+<div class="car-card"
+onclick="toggleCar(this,'mustang')">
+
+<img src="https://i.ibb.co/PskfjfFh/Chat-GPT-Image-May-23-2026-10-48-45-PM.png">
+
+<h3>
+Mustang
+</h3>
+
+</div>
+
+<div class="car-card"
+onclick="toggleCar(this,'supra')">
+
+<img src="https://i.ibb.co/xSb37Frh/Chat-GPT-Image-May-23-2026-10-54-09-PM.png">
+
+<h3>
+Supra
+</h3>
+
+</div>
+
+</div>
+
+<button class="generate-btn"
+onclick="generateLink()">
+
+GENERATE GIFT LINK
+
+</button>
+
+<div id="giftLink"></div>
+
+</div>
+
+<!-- PREVIEW -->
+
+<div class="preview">
+
+<div class="preview-card">
+
+<div class="card-top">
+
+<div class="logo">
+HOTWHEELS
+</div>
+
+<div class="preview-cars"
+id="previewCars">
+
+</div>
+
+</div>
+
+<div class="card-bottom">
+
+<h2 id="previewFriend">
+FOR ARYAN
+</h2>
+
+<p id="previewMessage">
+
+Every legend deserves a legendary ride.
+
+</p>
+
+<h3 id="previewSender">
+
+Gifted By Manas 💝
+
+</h3>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- WRAP SCREEN -->
+
+<section class="wrap-screen"
+id="wrapScreen">
+
+<div class="gift-box">
+
+<div class="ribbon-v"></div>
+
+<div class="ribbon-h"></div>
+
+<div class="bow"></div>
+
+</div>
+
+<h1 id="giftTitle">
+A GIFT FOR YOU
+</h1>
+
+<p>
+Someone gifted you a dream garage 🏎️
+</p>
+
+<button class="open-btn"
+onclick="openGift()">
+
+OPEN YOUR GARAGE
+
+</button>
+
+</section>
+
+<!-- FINAL GIFT -->
+
+<section class="gift-display"
+id="giftDisplay">
+
+<div class="preview-card">
+
+<div class="card-top">
+
+<div class="logo">
+HOTWHEELS
+</div>
+
+<div class="preview-cars"
+id="giftCars">
+
+</div>
+
+</div>
+
+<div class="card-bottom">
+
+<h2 id="giftFriend">
+ARYAN'S GARAGE
+</h2>
+
+<p id="giftMessageText">
+
+Every legend deserves a legendary ride.
+
+</p>
+
+<h3 id="giftSender">
+
+Gifted By Manas 💝
+
+</h3>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<div class="footer-brand">
+
+<div class="sapre-logo">
+
+⚡ SAPRE INDUSTRIES
+
+</div>
+
+<div class="netlify-powered">
+
+Powered by Netlify
+
+</div>
+
+</div>
+
+<script>
+
+function openBuilder(){
+
+document.getElementById(
+"startScreen"
+).style.display = "none";
+
+document.getElementById(
+"builder"
+).style.display = "flex";
+}
+
+const cars = {
+
+corvette:
+"https://i.ibb.co/xq9MxwVN/Chat-GPT-Image-May-23-2026-08-56-59-PM.png",
+
+lambo:
+"https://i.ibb.co/zWc0j3Ws/Chat-GPT-Image-May-23-2026-10-49-02-PM.png",
+
+mustang:
+"https://i.ibb.co/PskfjfFh/Chat-GPT-Image-May-23-2026-10-48-45-PM.png",
+
+supra:
+"https://i.ibb.co/xSb37Frh/Chat-GPT-Image-May-23-2026-10-54-09-PM.png"
+
+};
+
+let selectedCars = [];
+
+function toggleCar(card,car){
+
+if(selectedCars.includes(car)){
+
+selectedCars =
+selectedCars.filter(
+item => item !== car
+);
+
+card.classList.remove(
+"active"
+);
+
+}else{
+
+selectedCars.push(car);
+
+card.classList.add(
+"active"
+);
+}
+
+updatePreview();
+}
+
+function updatePreview(){
+
+let friend =
+document.getElementById(
+"friendName"
+).value;
+
+let sender =
+document.getElementById(
+"senderName"
+).value;
+
+let message =
+document.getElementById(
+"giftMessage"
+).value;
+
+document.getElementById(
+"previewFriend"
+).innerHTML =
+
+"FOR " +
+(friend || "ARYAN");
+
+document.getElementById(
+"previewMessage"
+).innerHTML =
+
+message ||
+"Every legend deserves a legendary ride.";
+
+document.getElementById(
+"previewSender"
+).innerHTML =
+
+"Gifted By " +
+(sender || "Manas") +
+" 💝";
+
+let preview =
+document.getElementById(
+"previewCars"
+);
+
+preview.innerHTML = "";
+
+selectedCars.forEach(car => {
+
+preview.innerHTML +=
+
+`
+<img src="${cars[car]}">
+`;
+
+});
+}
+
+function generateLink(){
+
+let friend =
+document.getElementById(
+"friendName"
+).value;
+
+let sender =
+document.getElementById(
+"senderName"
+).value;
+
+let message =
+document.getElementById(
+"giftMessage"
+).value;
+
+let finalLink =
+
+window.location.origin
+
++
+
+window.location.pathname
+
++
+
+"?gift=true"
+
++
+
+"&cars=" +
+
+encodeURIComponent(
+selectedCars.join(",")
+)
+
++
+
+"&friend=" +
+
+encodeURIComponent(friend)
+
++
+
+"&sender=" +
+
+encodeURIComponent(sender)
+
++
+
+"&message=" +
+
+encodeURIComponent(message);
+
+document.getElementById(
+"giftLink"
+).innerHTML =
+
+`
+<p>🎁 SEND THIS LINK</p>
+
+<br><br>
+
+<a href="${finalLink}"
+target="_blank"
+style="color:#ffd500;">
+
+${finalLink}
+
+</a>
+
+<br><br>
+
+<button class="copy-btn"
+onclick="copyLink('${finalLink}')">
+
+COPY LINK
+
+</button>
+`;
+}
+
+function copyLink(link){
+
+navigator.clipboard.writeText(link);
+
+alert(
+"Gift Link Copied 😎🔥"
+);
+}
+
+const params =
+new URLSearchParams(
+window.location.search
+);
+
+// DIRECT GIFT MODE
+
+if(params.get("gift")){
+
+document.getElementById(
+"startScreen"
+).style.display = "none";
+
+document.getElementById(
+"builder"
+).style.display = "none";
+
+document.getElementById(
+"wrapScreen"
+).style.display = "flex";
+
+document.getElementById(
+"giftTitle"
+).innerHTML =
+
+"A GIFT FOR " +
+params.get("friend").toUpperCase();
+}
+
+function openGift(){
+
+document.getElementById(
+"wrapScreen"
+).style.display = "none";
+
+document.getElementById(
+"giftDisplay"
+).style.display = "flex";
+
+document.getElementById(
+"giftFriend"
+).innerHTML =
+
+params.get("friend").toUpperCase() +
+"'S GARAGE";
+
+document.getElementById(
+"giftMessageText"
+).innerHTML =
+
+params.get("message");
+
+document.getElementById(
+"giftSender"
+).innerHTML =
+
+"Gifted By " +
+params.get("sender") +
+" 💝";
+
+let giftCars =
+document.getElementById(
+"giftCars"
+);
+
+giftCars.innerHTML = "";
+
+let carsArray =
+params.get("cars").split(",");
+
+carsArray.forEach(car => {
+
+giftCars.innerHTML +=
+
+`
+<img src="${cars[car]}">
+`;
+
+});
+}
+
+// OPEN NORMAL WEBSITE IF NO GIFT PARAM
+
+if(!params.get("gift")){
+
+document.getElementById(
+"startScreen"
+).style.display = "flex";
+}
+
+</script>
+
+</body>
+
+</html>
